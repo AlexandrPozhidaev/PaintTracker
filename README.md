@@ -2,7 +2,7 @@
 
 Бэкенд-приложение для учета и отслеживания статуса покраски коллекционных миниатюр
 
-![CI](https://github.com/Alex_dev/PaintTracker/actions/workflows/ci.yml/badge.svg)
+[![CI](https://github.com/AlexandrPozhidaev/PaintTracker/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/AlexandrPozhidaev/PaintTracker/actions/workflows/ci.yml)
 
 ## О проекте
 
