@@ -3,12 +3,7 @@
 
 # Log file
 *.log
-
-# BlueJ files
-*.ctxt
-
-# Mobile Tools for Java (J2ME)
-.mtj.tmp/
+logs/
 
 # Package Files #
 *.jar
@@ -22,3 +17,12 @@
 # virtual machine crash logs, see http://www.java.com/en/download/help/error_hotspot.xml
 hs_err_pid*
 replay_pid*
+
+# Environment / secrets
+.env
+.env.*
+!.env.example
+
+# Build
+target/
+/src/main/java/painttracker/WebConfig.java
