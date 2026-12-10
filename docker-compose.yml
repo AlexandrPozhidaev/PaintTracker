@@ -1,0 +1,41 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: painttracker-db
+    environment:
+      POSTGRES_DB: painttracker
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d painttracker"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+  storage:
+    image: chrislusf/seaweedfs:4.46
+    container_name: painttracker-storage
+    command: mini -dir=/data
+    environment:
+      AWS_ACCESS_KEY_ID: painttracker
+      AWS_SECRET_ACCESS_KEY: painttracker-secret
+      S3_BUCKET: painttracker
+    ports:
+      - "8333:8333"
+      - "9333:9333"
+    volumes:
+      - storage_data:/data
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:8333/ >/dev/null 2>&1 || exit 1"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+      start_period: 10s
+
+volumes:
+  postgres_data:
+  storage_data:

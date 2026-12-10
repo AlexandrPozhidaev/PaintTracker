@@ -1,0 +1,54 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Cache Maven dependencies
+        uses: actions/cache@v4
+        with:
+          path: ~/.m2/repository
+          key: ${{ runner.os }}-maven-${{ hashFiles('**/pom.xml') }}
+          restore-keys: |
+            ${{ runner.os }}-maven-
+
+      - name: Cache Testcontainers images
+        id: docker-cache
+        uses: actions/cache@v4
+        with:
+          path: ~/docker-images
+          key: ${{ runner.os }}-tc-postgres16-seaweedfs446
+
+      - name: Pull and save images (cache miss)
+        if: steps.docker-cache.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p ~/docker-images
+          docker pull postgres:16-alpine
+          docker pull chrislusf/seaweedfs:4.46
+          docker save -o ~/docker-images/postgres.tar postgres:16-alpine
+          docker save -o ~/docker-images/seaweedfs.tar chrislusf/seaweedfs:4.46
+
+      - name: Load images from cache (cache hit)
+        if: steps.docker-cache.outputs.cache-hit == 'true'
+        run: |
+          docker load -i ~/docker-images/postgres.tar
+          docker load -i ~/docker-images/seaweedfs.tar
+
+      - name: Build and verify
+        run: mvn -B verify
