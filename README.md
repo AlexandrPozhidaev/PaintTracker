@@ -4,6 +4,8 @@
 
 Некоммерческий пэт-проект
 
+[![CI](https://github.com/AlexandrPozhidaev/PaintTracker/actions/workflows/ci.yml/badge.svg)](https://github.com/AlexandrPozhidaev/PaintTracker/actions/workflows/ci.yml)
+
 ## О проекте
 
 - CRUD для юнитов (миниатюр)
